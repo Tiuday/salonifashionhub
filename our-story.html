@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story — Saloni Fashion Hub | Born from Passion, Built with Purpose</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    .story-hero {
+      min-height: 70vh;
+      background: linear-gradient(160deg, var(--deep-blue) 0%, #1a3a6b 60%, #0f2545 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+    .story-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg, transparent 0px, transparent 30px, rgba(201,168,76,0.03) 30px, rgba(201,168,76,0.03) 31px);
+    }
+    .story-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .story-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 720px;
+    }
+    .story-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .story-hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .founder-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .founder-img {
+      height: 480px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .founder-img::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -12px;
+      width: 100%; height: 100%;
+      border: 2px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-lg);
+      z-index: -1;
+    }
+    .founder-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-style: italic;
+      color: var(--deep-blue);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+    .founder-name {
+      font-weight: 700;
+      color: var(--deep-blue);
+      font-size: 1.1rem;
+    }
+    .founder-title { font-size: 0.85rem; color: var(--mid-gray); margin-top: 0.2rem; }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .promise-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+    .promise-card:hover { box-shadow: var(--shadow-md); transform: translateY(-6px); }
+    .promise-icon-wrap {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--deep-blue), var(--royal-blue));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+    .promise-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .founder-section { grid-template-columns: 1fr; gap: 2.5rem; }
+      .founder-img { height: 320px; }
+      .promise-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collections.html" class="nav-link">Collections</a></li>
+      <li><a href="our-story.html" class="nav-link active">Our Story</a></li>
+      <li><a href="stores.html" class="nav-link">Stores</a></li>
+      <li><a href="franchise.html" class="nav-link">Franchise</a></li>
+      <li><a href="invest.html" class="nav-link">Invest With Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-cart-btn" data-open-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-count">0</span></button>
+      <a href="collections.html" class="btn btn-gold">Shop Now</a>
+      <button class="nav-hamburger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <div class="mobile-menu-header"><span class="mobile-menu-logo">Saloni Fashion Hub</span><button class="mobile-close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <ul class="mobile-links"><li><a href="index.html" class="mobile-link">Home</a></li><li><a href="collections.html" class="mobile-link">Collections</a></li><li><a href="our-story.html" class="mobile-link active">Our Story</a></li><li><a href="stores.html" class="mobile-link">Stores</a></li><li><a href="franchise.html" class="mobile-link">Franchise</a></li><li><a href="invest.html" class="mobile-link">Invest With Us</a></li></ul>
+</div>
+<div class="overlay"></div>
+
+<!-- HERO -->
+<section class="story-hero">
+  <div class="container">
+    <div class="story-hero-inner">
+      <span class="label-caps reveal" style="color:var(--gold); display:block; margin-bottom:1rem;">Our Story</span>
+      <h1 class="reveal reveal-delay-1">Born from passion.<br><span class="gold-italic">Built with purpose.</span></h1>
+      <p class="reveal reveal-delay-2">What started as one store in Ujjain is now a fashion movement across 5 states. We didn't follow fashion — we made it more accessible, more authentic, and more Indian.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container-narrow">
+    <p class="reveal" style="font-size:1.15rem; line-height:1.85; color:var(--charcoal); margin-bottom:1.5rem; text-align:center;">
+      Saloni Fashion Hub was founded with a singular belief: <strong>premium Indian fashion should not cost a premium just because there's a platform in between.</strong> We started without investors, without a big team, and without a playbook — just a deep respect for Indian textiles and a burning desire to build something that lasts.
+    </p>
+    <p class="reveal reveal-delay-1" style="font-size:1.05rem; line-height:1.85; color:var(--mid-gray); text-align:center;">
+      Today, we operate 33 stores across Gujarat, Rajasthan, Maharashtra, Madhya Pradesh, and Uttar Pradesh. We have 500,000+ social followers who are more than just an audience — they're a community. And we're just getting started.
+    </p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="label-caps section-label reveal">The Journey</span>
+      <h2 class="section-title reveal reveal-delay-1">Eight Years. One Vision.</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-content-left">
+          <div class="timeline-year">2017</div>
+          <div class="timeline-event">The First Store</div>
+          <div class="timeline-desc">Founded in Ujjain, MP. One small store, one big dream. Opened doors with a curated selection of men's ethnic wear that sold out in the first week.</div>
+        </div>
+        <div class="timeline-dot">2017</div>
+        <div class="timeline-empty"></div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-empty"></div>
+        <div class="timeline-dot">2018</div>
+        <div class="timeline-content-right">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-event">Gujarat Expansion</div>
+          <div class="timeline-desc">Opened our first stores in Ahmedabad and Surat, tapping into Gujarat's massive appetite for ethnic and occasion wear. Grew to 5 stores in 12 months.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-content-left">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-event">Bridal Line Launch</div>
+          <div class="timeline-desc">Launched our signature bridal collection — Lehengas, Ghararas, and Sarees — catering to a massive underserved market in tier-2 cities at honest prices.</div>
+        </div>
+        <div class="timeline-dot">2019</div>
+        <div class="timeline-empty"></div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-empty"></div>
+        <div class="timeline-dot">2020</div>
+        <div class="timeline-content-right">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-event">Going Digital</div>
+          <div class="timeline-desc">Launched on Instagram during lockdown. What started as necessity became our biggest channel. Built 50K+ followers organically in 6 months through consistent content.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-content-left">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-event">Rajasthan Entry</div>
+          <div class="timeline-desc">Entered Jaipur and Udaipur — the fashion capital of North India. Launched our exclusive Rajasthani-inspired fusion line to massive response from local buyers.</div>
+        </div>
+        <div class="timeline-dot">2021</div>
+        <div class="timeline-empty"></div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-empty"></div>
+        <div class="timeline-dot">2022</div>
+        <div class="timeline-content-right">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-event">Franchise Model Launch</div>
+          <div class="timeline-desc">Formalised the franchise model. Onboarded our first 5 franchise partners with full training, marketing support, and inventory management systems.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-content-left">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-event">Maharashtra & UP Expansion</div>
+          <div class="timeline-desc">Expanded into Mumbai, Pune, and Lucknow. Now operating in 4 major states. Crossed 500K+ social media followers. Introduced the women's and kids collections.</div>
+        </div>
+        <div class="timeline-dot">2023</div>
+        <div class="timeline-empty"></div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-empty"></div>
+        <div class="timeline-dot">2024</div>
+        <div class="timeline-content-right">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-event">33 Stores, 5 States</div>
+          <div class="timeline-desc">Hit the milestone of 33 operational stores across 5 states. Established SBI Bank tie-up for franchise financing. Named one of India's fastest-growing ethnic fashion brands.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-content-left">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-event">Own Platform & Beyond</div>
+          <div class="timeline-desc">Launched our direct-to-customer website. Opened investment round for strategic partners. Goal: 100 stores by 2027, presence in all major Indian states.</div>
+        </div>
+        <div class="timeline-dot">2025</div>
+        <div class="timeline-empty"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="label-caps section-label reveal">The Founder</span>
+      <h2 class="section-title reveal reveal-delay-1">The Mind Behind the Brand</h2>
+    </div>
+    <div class="founder-section">
+      <div class="founder-img reveal">
+        <div class="img-placeholder" style="height:100%; background:linear-gradient(160deg, #1B3A6B 0%, #0d2347 60%, #1a3a70 100%);"></div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <span class="label-caps" style="color:var(--gold); display:block; margin-bottom:1rem;">A message from our founder</span>
+        <blockquote class="founder-quote">
+          "I grew up watching my family spend a fortune on fashion that was marked up four times by the time it reached them. I started Saloni Fashion Hub to break that chain — and to prove that quality and affordability aren't opposites."
+        </blockquote>
+        <p style="color:var(--mid-gray); line-height:1.8; margin-bottom:1.5rem; font-size:0.95rem;">
+          What started as a single store in Ujjain has grown into a network that touches hundreds of thousands of lives every year. We've done it without venture capital, without compromise, and without losing sight of what matters — serving the Indian customer with honesty.
+        </p>
+        <p style="color:var(--mid-gray); line-height:1.8; margin-bottom:2rem; font-size:0.95rem;">
+          Our franchise owners are not vendors — they're partners in a shared vision. Our customers are not transactions — they're the reason we show up every day. That philosophy has kept us growing through lockdowns, supply chain crises, and every challenge India has thrown at us.
+        </p>
+        <div>
+          <div class="founder-name">Founder & Managing Director</div>
+          <div class="founder-title">Saloni Fashion Hub — Est. 2017, Ujjain</div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="invest.html" class="btn btn-gold">Partner With Us →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR PROMISE -->
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="label-caps section-label reveal">Our Promise</span>
+      <h2 class="section-title reveal reveal-delay-1">Three Values We Never Compromise</h2>
+      <p class="section-subtitle reveal reveal-delay-2">Everything we do — every product we design, every store we open, every partner we onboard — flows from these three commitments.</p>
+    </div>
+    <div class="promise-grid">
+      <div class="promise-card reveal">
+        <div class="promise-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="promise-title">Authentic Quality</div>
+        <div class="gold-divider"></div>
+        <p style="font-size:0.9rem; color:var(--mid-gray); line-height:1.7; margin-top:0.75rem;">Every piece we sell is crafted from materials we'd wear ourselves. No corners cut. No compromises made. If a batch doesn't meet our standard, it doesn't reach our shelves.</p>
+      </div>
+      <div class="promise-card reveal reveal-delay-1">
+        <div class="promise-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="promise-title">Community First</div>
+        <div class="gold-divider"></div>
+        <p style="font-size:0.9rem; color:var(--mid-gray); line-height:1.7; margin-top:0.75rem;">Our franchise owners, employees, and customers are not stakeholders — they are the brand. Every decision we make asks: does this make our community stronger? If not, we don't do it.</p>
+      </div>
+      <div class="promise-card reveal reveal-delay-2">
+        <div class="promise-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="promise-title">Honest Pricing</div>
+        <div class="gold-divider"></div>
+        <p style="font-size:0.9rem; color:var(--mid-gray); line-height:1.7; margin-top:0.75rem;">We sell direct. No Amazon commission. No Meesho markup. No reseller layers. You pay for the product, not for the distribution chain. That's how we pass real value to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="pitch-strip">
+  <div class="container" style="position:relative; z-index:1; text-align:center;">
+    <span class="label-caps reveal" style="color:var(--gold); display:block; margin-bottom:1rem;">Join the Journey</span>
+    <h2 class="section-title reveal reveal-delay-1" style="color:var(--white); margin-bottom:1rem;">The Story Isn't Over.<br><span class="gold-text">It's Just Getting Good.</span></h2>
+    <p class="reveal reveal-delay-2" style="color:rgba(255,255,255,0.7); max-width:500px; margin:0 auto 2.5rem; line-height:1.7;">Whether you're a customer, a franchise aspirant, or an investor — there's a seat at our table. Come grow with us.</p>
+    <div class="reveal reveal-delay-3" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="collections.html" class="btn btn-gold">Shop Collections</a>
+      <a href="franchise.html" class="btn btn-outline-white">Own a Franchise</a>
+      <a href="invest.html" class="btn btn-outline-white">Invest With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></div><p class="footer-tagline">Rooted in Indian craftsmanship. Built for the modern wardrobe.</p><div class="footer-social"><a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="index.html" class="footer-link">Home</a></li><li><a href="collections.html" class="footer-link">Shop</a></li><li><a href="our-story.html" class="footer-link">Our Story</a></li><li><a href="stores.html" class="footer-link">Store Locator</a></li><li><a href="invest.html" class="footer-link">Invest With Us</a></li></ul></div>
+        <div class="footer-col"><h4>Collections</h4><ul class="footer-links"><li><a href="collections.html" class="footer-link">Ethnic Wear</a></li><li><a href="collections.html" class="footer-link">Bridal</a></li><li><a href="collections.html" class="footer-link">Fusion Wear</a></li><li><a href="collections.html" class="footer-link">Men's Wear</a></li><li><a href="collections.html" class="footer-link">Sale</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul class="footer-links"><li><a href="stores.html" class="footer-link">Find a Store</a></li><li><a href="franchise.html" class="footer-link">Franchise</a></li><li><a href="#" class="footer-link">WhatsApp Us</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copyright">© 2025 Saloni Fashion Hub. All rights reserved.</span><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></div>
+</footer>
+
+<div class="cart-sidebar">
+  <div class="cart-header"><div class="cart-title">Your Cart</div><button class="cart-close" data-close-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer"><div class="cart-subtotal"><span class="cart-subtotal-label">Subtotal</span><span class="cart-subtotal-amount">₹0</span></div><button class="btn btn-gold" style="width:100%;justify-content:center;padding:1rem;" data-checkout>Proceed to Checkout →</button></div>
+</div>
+<div class="overlay cart-overlay"></div>
+
+<div class="modal-backdrop" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Complete Your Order</div><button class="modal-close" data-close-modal><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="order-summary"><h4>Order Summary</h4><div id="order-lines"></div><div class="order-total"><span>Total</span><span id="order-total-amount">₹0</span></div></div>
+      <form id="checkout-form">
+        <div class="form-grid"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" placeholder="Your name" required /></div><div class="form-group"><label class="form-label">Phone *</label><input type="tel" class="form-input" placeholder="10-digit number" required /></div></div>
+        <div class="form-group"><label class="form-label">Address *</label><textarea class="form-textarea" style="min-height:80px;" required></textarea></div>
+        <div class="form-grid"><div class="form-group"><label class="form-label">Pincode *</label><input type="text" class="form-input" maxlength="6" required /></div><div class="form-group"><label class="form-label">State *</label><select class="form-select" required><option value="">Select</option><option>Gujarat</option><option>Rajasthan</option><option>Maharashtra</option><option>Madhya Pradesh</option><option>Uttar Pradesh</option><option>Other</option></select></div></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:1.1rem;">Place Order →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

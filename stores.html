@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Locator — Saloni Fashion Hub | 33 Stores Across India</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    .state-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+    .state-tab {
+      padding: 0.6rem 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: 1.5px solid var(--light-gray);
+      color: var(--mid-gray);
+      background: var(--white);
+      transition: var(--transition);
+      cursor: pointer;
+      letter-spacing: 0.03em;
+    }
+    .state-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .state-tab.active { background: var(--royal-blue); color: var(--white); border-color: var(--royal-blue); }
+
+    .stores-header-strip {
+      background: var(--off-white);
+      border-bottom: 1px solid var(--light-gray);
+      padding: 1.5rem 0;
+    }
+    .stores-map-placeholder {
+      height: 280px;
+      background: linear-gradient(135deg, #1B3A6B 0%, #0d2347 50%, #1a3a70 100%);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .stores-map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg, transparent 0, transparent 20px, rgba(201,168,76,0.04) 20px, rgba(201,168,76,0.04) 21px);
+    }
+    .map-label {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      z-index: 1;
+      text-align: center;
+    }
+    .map-label strong { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--gold); margin-top: 0.25rem; }
+
+    .stores-count-bar {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .count-item { text-align: center; }
+    .count-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--deep-blue); }
+    .count-label { font-size: 0.75rem; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .cta-strip-light {
+      background: linear-gradient(135deg, var(--off-white), var(--white));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar light-nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collections.html" class="nav-link">Collections</a></li>
+      <li><a href="our-story.html" class="nav-link">Our Story</a></li>
+      <li><a href="stores.html" class="nav-link active">Stores</a></li>
+      <li><a href="franchise.html" class="nav-link">Franchise</a></li>
+      <li><a href="invest.html" class="nav-link">Invest With Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-cart-btn" data-open-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-count">0</span></button>
+      <a href="collections.html" class="btn btn-gold">Shop Now</a>
+      <button class="nav-hamburger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <div class="mobile-menu-header"><span class="mobile-menu-logo">Saloni Fashion Hub</span><button class="mobile-close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <ul class="mobile-links"><li><a href="index.html" class="mobile-link">Home</a></li><li><a href="collections.html" class="mobile-link">Collections</a></li><li><a href="our-story.html" class="mobile-link">Our Story</a></li><li><a href="stores.html" class="mobile-link active">Stores</a></li><li><a href="franchise.html" class="mobile-link">Franchise</a></li><li><a href="invest.html" class="mobile-link">Invest With Us</a></li></ul>
+</div>
+<div class="overlay"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <span class="label-caps reveal">Store Locator</span>
+    <h1 class="reveal reveal-delay-1">Find Us Near You</h1>
+    <p class="reveal reveal-delay-2">33 stores across 5 states. Walk in, touch the fabric, meet the team. Your nearest Saloni Fashion Hub is probably closer than you think.</p>
+  </div>
+</section>
+
+<!-- STORE STATS BAR -->
+<div class="stores-header-strip">
+  <div class="container">
+    <div class="stores-count-bar">
+      <div class="count-item"><div class="count-num">33</div><div class="count-label">Total Stores</div></div>
+      <div class="count-item"><div class="count-num">5</div><div class="count-label">States</div></div>
+      <div class="count-item"><div class="count-num">10</div><div class="count-label">Cities</div></div>
+      <div class="count-item"><div class="count-num">8+</div><div class="count-label">Years Operating</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STORES SECTION -->
+<section class="section">
+  <div class="container">
+
+    <!-- Map Placeholder -->
+    <div class="stores-map-placeholder reveal">
+      <div class="map-label">
+        Store Locations Across India
+        <strong>Gujarat · Rajasthan · Maharashtra · MP · UP</strong>
+        <span style="font-size:0.72rem; margin-top:0.25rem; display:block;">Interactive map — Google Maps integration</span>
+      </div>
+      <!-- State dots decorative -->
+      <div style="position:absolute; width:12px; height:12px; background:var(--gold); border-radius:50%; top:35%; left:22%; box-shadow: 0 0 0 4px rgba(201,168,76,0.3);"></div>
+      <div style="position:absolute; width:12px; height:12px; background:var(--gold); border-radius:50%; top:28%; left:36%; box-shadow: 0 0 0 4px rgba(201,168,76,0.3);"></div>
+      <div style="position:absolute; width:12px; height:12px; background:var(--gold); border-radius:50%; top:50%; left:42%; box-shadow: 0 0 0 4px rgba(201,168,76,0.3);"></div>
+      <div style="position:absolute; width:10px; height:10px; background:var(--gold-light); border-radius:50%; top:40%; left:28%; box-shadow: 0 0 0 3px rgba(201,168,76,0.2);"></div>
+      <div style="position:absolute; width:10px; height:10px; background:var(--gold-light); border-radius:50%; top:33%; left:48%; box-shadow: 0 0 0 3px rgba(201,168,76,0.2);"></div>
+    </div>
+
+    <!-- State Filter Tabs -->
+    <div class="state-tabs">
+      <button class="state-tab active" data-state="all">All States (33)</button>
+      <button class="state-tab" data-state="gujarat">Gujarat (12)</button>
+      <button class="state-tab" data-state="rajasthan">Rajasthan (6)</button>
+      <button class="state-tab" data-state="maharashtra">Maharashtra (7)</button>
+      <button class="state-tab" data-state="mp">Madhya Pradesh (5)</button>
+      <button class="state-tab" data-state="up">Uttar Pradesh (3)</button>
+    </div>
+
+    <!-- Store Grid -->
+    <div class="stores-grid" id="stores-grid">
+
+      <!-- GUJARAT STORES -->
+      <div class="store-card reveal" data-state="gujarat">
+        <div class="store-city">Gujarat</div>
+        <div class="store-name">SFH Ahmedabad — C.G. Road</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Shop 12, C.G. Road, Navrangpura, Ahmedabad – 380009</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 79 4001 5566</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <div class="store-card reveal reveal-delay-1" data-state="gujarat">
+        <div class="store-city">Gujarat</div>
+        <div class="store-name">SFH Ahmedabad — Maninagar</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>42, Maninagar Cross Road, Ahmedabad – 380008</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 79 4002 7788</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:30 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <div class="store-card reveal reveal-delay-2" data-state="gujarat">
+        <div class="store-city">Gujarat</div>
+        <div class="store-name">SFH Surat — Ring Road</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Plot 8, Ring Road, Vesu, Surat – 395007</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 261 400 9900</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <div class="store-card reveal" data-state="gujarat">
+        <div class="store-city">Gujarat</div>
+        <div class="store-name">SFH Rajkot — Gondal Road</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>19, Gondal Road, Near Bhakti Nagar, Rajkot – 360002</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 281 400 3344</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Tue–Sun: 10:30 AM – 8:30 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <!-- RAJASTHAN -->
+      <div class="store-card reveal reveal-delay-1" data-state="rajasthan">
+        <div class="store-city">Rajasthan</div>
+        <div class="store-name">SFH Jaipur — MI Road</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>56, MI Road, Near Panch Batti, Jaipur – 302001</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 141 400 6677</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <div class="store-card reveal reveal-delay-2" data-state="rajasthan">
+        <div class="store-city">Rajasthan</div>
+        <div class="store-name">SFH Udaipur — City Palace Road</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>14, City Palace Road, Near Jagdish Temple, Udaipur – 313001</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 294 400 8899</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:30 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <!-- MAHARASHTRA -->
+      <div class="store-card reveal" data-state="maharashtra">
+        <div class="store-city">Maharashtra</div>
+        <div class="store-name">SFH Mumbai — Andheri West</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Shop 3, Versova Road, Andheri West, Mumbai – 400061</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 22 4000 1122</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 11:00 AM – 10:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <div class="store-card reveal reveal-delay-1" data-state="maharashtra">
+        <div class="store-city">Maharashtra</div>
+        <div class="store-name">SFH Pune — FC Road</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>88, Fergusson College Road, Shivajinagar, Pune – 411004</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 20 4001 3344</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:30 AM – 9:30 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <!-- MP -->
+      <div class="store-card reveal reveal-delay-2" data-state="mp">
+        <div class="store-city">Madhya Pradesh</div>
+        <div class="store-name">SFH Ujjain — Freeganj</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Near SBI Bank, Freeganj, Ujjain – 456001</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 93059 49466</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <div class="store-card reveal" data-state="mp">
+        <div class="store-city">Madhya Pradesh</div>
+        <div class="store-name">SFH Bhopal — MP Nagar</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zone-1, MP Nagar, Bhopal – 462011</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 755 400 5566</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Tue–Sun: 10:30 AM – 9:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+      <!-- UP -->
+      <div class="store-card reveal reveal-delay-1" data-state="up">
+        <div class="store-city">Uttar Pradesh</div>
+        <div class="store-name">SFH Lucknow — Hazratganj</div>
+        <div class="store-info">
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>25, Park Road, Hazratganj, Lucknow – 226001</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6.18 6.18l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 522 400 7788</div>
+          <div class="store-info-row"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sun: 10:00 AM – 9:00 PM</div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-gold">Get Directions →</a>
+      </div>
+
+    </div>
+
+    <!-- CTA strip -->
+    <div class="cta-strip-light reveal">
+      <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--deep-blue); margin-bottom:0.75rem;">Don't see your city?</h3>
+      <p style="color:var(--mid-gray); margin-bottom:1.5rem; font-size:0.95rem;">A franchise might be coming soon — or you could be the one to bring Saloni Fashion Hub to your city.</p>
+      <a href="franchise.html" class="btn btn-gold" style="display:inline-flex;">Explore Franchise Opportunity →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></div><p class="footer-tagline">Rooted in Indian craftsmanship. Built for the modern wardrobe.</p><div class="footer-social"><a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="index.html" class="footer-link">Home</a></li><li><a href="collections.html" class="footer-link">Shop</a></li><li><a href="our-story.html" class="footer-link">Our Story</a></li><li><a href="stores.html" class="footer-link">Store Locator</a></li><li><a href="invest.html" class="footer-link">Invest With Us</a></li></ul></div>
+        <div class="footer-col"><h4>States</h4><ul class="footer-links"><li><a href="#" onclick="document.querySelector('[data-state=gujarat]').click()" class="footer-link">Gujarat (12)</a></li><li><a href="#" onclick="document.querySelector('[data-state=rajasthan]').click()" class="footer-link">Rajasthan (6)</a></li><li><a href="#" onclick="document.querySelector('[data-state=maharashtra]').click()" class="footer-link">Maharashtra (7)</a></li><li><a href="#" onclick="document.querySelector('[data-state=mp]').click()" class="footer-link">Madhya Pradesh (5)</a></li><li><a href="#" onclick="document.querySelector('[data-state=up]').click()" class="footer-link">Uttar Pradesh (3)</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul class="footer-links"><li><a href="franchise.html" class="footer-link">Open a Franchise</a></li><li><a href="invest.html" class="footer-link">Invest With Us</a></li><li><a href="#" class="footer-link">WhatsApp Us</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copyright">© 2025 Saloni Fashion Hub. All rights reserved.</span><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></div>
+</footer>
+
+<div class="cart-sidebar">
+  <div class="cart-header"><div class="cart-title">Your Cart</div><button class="cart-close" data-close-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer"><div class="cart-subtotal"><span class="cart-subtotal-label">Subtotal</span><span class="cart-subtotal-amount">₹0</span></div><a href="collections.html" class="btn btn-gold" style="width:100%;justify-content:center;padding:1rem;display:flex;">Shop Now</a></div>
+</div>
+<div class="overlay cart-overlay"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

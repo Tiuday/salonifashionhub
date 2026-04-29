@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invest With Us — Saloni Fashion Hub</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    .invest-hero {
+      min-height: 70vh;
+      background: linear-gradient(160deg, var(--deep-blue) 0%, #112d4a 60%, #081726 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+    .invest-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, transparent 0px, transparent 30px, rgba(201,168,76,0.03) 30px, rgba(201,168,76,0.03) 31px);
+    }
+    .invest-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 720px;
+    }
+    .invest-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .invest-hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: -3rem;
+      position: relative;
+      z-index: 10;
+    }
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 0.5rem;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--mid-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      max-width: 700px;
+      margin: 4rem auto;
+      border: 1px solid var(--light-gray);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 1024px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .form-section { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collections.html" class="nav-link">Collections</a></li>
+      <li><a href="our-story.html" class="nav-link">Our Story</a></li>
+      <li><a href="stores.html" class="nav-link">Stores</a></li>
+      <li><a href="franchise.html" class="nav-link">Franchise</a></li>
+      <li><a href="invest.html" class="nav-link active">Invest With Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-cart-btn" data-open-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-count">0</span></button>
+      <a href="collections.html" class="btn btn-gold">Shop Now</a>
+      <button class="nav-hamburger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <div class="mobile-menu-header"><span class="mobile-menu-logo">Saloni Fashion Hub</span><button class="mobile-close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <ul class="mobile-links"><li><a href="index.html" class="mobile-link">Home</a></li><li><a href="collections.html" class="mobile-link">Collections</a></li><li><a href="our-story.html" class="mobile-link">Our Story</a></li><li><a href="stores.html" class="mobile-link">Stores</a></li><li><a href="franchise.html" class="mobile-link">Franchise</a></li><li><a href="invest.html" class="mobile-link active">Invest With Us</a></li></ul>
+</div>
+<div class="overlay"></div>
+
+<!-- HERO -->
+<section class="invest-hero">
+  <div class="container">
+    <div class="invest-hero-inner">
+      <span class="label-caps reveal" style="color:var(--gold); display:block; margin-bottom:1rem;">Strategic Partnerships</span>
+      <h1 class="reveal reveal-delay-1">Back the Future of<br><span class="gold-italic">Indian Retail.</span></h1>
+      <p class="reveal reveal-delay-2">A profitable, bootstrapped fashion enterprise scaling rapidly across tier-2 and tier-3 India. Seeking strategic growth capital for our next phase of 100+ stores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="container">
+  <div class="metrics-grid reveal reveal-delay-3">
+    <div class="metric-card">
+      <div class="metric-number">33</div>
+      <div class="metric-label">Operational Stores</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number gold-text">80%</div>
+      <div class="metric-label">YoY Growth</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number">5</div>
+      <div class="metric-label">States Covered</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number gold-text">2M+</div>
+      <div class="metric-label">Monthly Reach</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY INVEST -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="label-caps section-label reveal">The Opportunity</span>
+      <h2 class="section-title reveal reveal-delay-1">A De-risked Growth Story</h2>
+    </div>
+    <div class="feature-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="feature-card reveal" style="border-top: 3px solid var(--gold);">
+        <div class="feature-title" style="font-size:1.2rem;">Bootstrapped Profitability</div>
+        <p class="feature-text">We didn't buy growth; we earned it. Our unit economics are positive from day 30 of a new store launch, backed by strong in-house manufacturing.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1" style="border-top: 3px solid var(--deep-blue);">
+        <div class="feature-title" style="font-size:1.2rem;">Tier-2 First Strategy</div>
+        <p class="feature-text">While competitors fought for metros, we captured the massive, brand-starved middle-class markets in tier-2 and tier-3 cities with honest pricing.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2" style="border-top: 3px solid var(--gold);">
+        <div class="feature-title" style="font-size:1.2rem;">Omnichannel Infrastructure</div>
+        <p class="feature-text">Half a million organic social followers driving offline footfalls and direct-to-consumer online sales. We own the customer relationship entirely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR FORM -->
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="form-section reveal">
+      <div style="text-align:center; margin-bottom:2rem;">
+        <h3 class="section-title" style="font-size:1.8rem; margin-bottom:0.5rem;">Request Investor Deck</h3>
+        <p style="color:var(--mid-gray);">Leave your details below and our leadership team will reach out with the confidential investment prospectus.</p>
+      </div>
+      
+      <form id="investor-form" data-form="investor">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Firm/Company Name</label>
+            <input type="text" class="form-input" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input type="tel" class="form-input" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Investor Type *</label>
+          <select class="form-select" required>
+            <option value="">Select type</option>
+            <option>Venture Capital</option>
+            <option>Private Equity</option>
+            <option>Family Office</option>
+            <option>Angel Investor / HNI</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message (Optional)</label>
+          <textarea class="form-textarea" style="min-height:80px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:1.1rem;font-size:1rem;">
+          Request Pitch Deck →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></div><p class="footer-tagline">Rooted in Indian craftsmanship. Built for the modern wardrobe.</p><div class="footer-social"><a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="index.html" class="footer-link">Home</a></li><li><a href="collections.html" class="footer-link">Shop</a></li><li><a href="our-story.html" class="footer-link">Our Story</a></li><li><a href="stores.html" class="footer-link">Store Locator</a></li><li><a href="invest.html" class="footer-link">Invest With Us</a></li></ul></div>
+        <div class="footer-col"><h4>Collections</h4><ul class="footer-links"><li><a href="collections.html" class="footer-link">Ethnic Wear</a></li><li><a href="collections.html" class="footer-link">Bridal</a></li><li><a href="collections.html" class="footer-link">Fusion Wear</a></li><li><a href="collections.html" class="footer-link">Men's Wear</a></li><li><a href="collections.html" class="footer-link">Sale</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul class="footer-links"><li><a href="stores.html" class="footer-link">Find a Store</a></li><li><a href="franchise.html" class="footer-link">Franchise</a></li><li><a href="#" class="footer-link">WhatsApp Us</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><div class="footer-bottom-inner"><span class="footer-copyright">© 2025 Saloni Fashion Hub. All rights reserved.</span><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></div>
+</footer>
+
+<div class="cart-sidebar">
+  <div class="cart-header"><div class="cart-title">Your Cart</div><button class="cart-close" data-close-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer"><div class="cart-subtotal"><span class="cart-subtotal-label">Subtotal</span><span class="cart-subtotal-amount">₹0</span></div><button class="btn btn-gold" style="width:100%;justify-content:center;padding:1rem;" data-checkout>Proceed to Checkout →</button></div>
+</div>
+<div class="overlay cart-overlay"></div>
+
+<div class="modal-backdrop" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Complete Your Order</div><button class="modal-close" data-close-modal><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="order-summary"><h4>Order Summary</h4><div id="order-lines"></div><div class="order-total"><span>Total</span><span id="order-total-amount">₹0</span></div></div>
+      <form id="checkout-form">
+        <div class="form-grid"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" placeholder="Your name" required /></div><div class="form-group"><label class="form-label">Phone *</label><input type="tel" class="form-input" placeholder="10-digit number" required /></div></div>
+        <div class="form-group"><label class="form-label">Address *</label><textarea class="form-textarea" style="min-height:80px;" required></textarea></div>
+        <div class="form-grid"><div class="form-group"><label class="form-label">Pincode *</label><input type="text" class="form-input" maxlength="6" required /></div><div class="form-group"><label class="form-label">State *</label><select class="form-select" required><option value="">Select</option><option>Gujarat</option><option>Rajasthan</option><option>Maharashtra</option><option>Madhya Pradesh</option><option>Uttar Pradesh</option><option>Other</option></select></div></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:1.1rem;">Place Order →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — Saloni Fashion Hub | Shop Ethnic, Bridal & Fusion Wear</title>
+  <meta name="description" content="Shop premium ethnic wear, bridal lehengas, fusion kurtas, men's sherwanis and kids party wear. Direct from brand with free shipping above ₹999." />
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    .collections-hero {
+      background: linear-gradient(135deg, var(--deep-blue) 0%, var(--royal-blue) 100%);
+      padding: 9rem 0 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .collections-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(-55deg, transparent 0px, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+    }
+    .collections-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 50px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .collections-hero-inner { position: relative; z-index: 1; }
+
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .results-count {
+      font-size: 0.88rem;
+      color: var(--mid-gray);
+    }
+    .results-count strong { color: var(--charcoal); }
+    .sort-select {
+      padding: 0.5rem 1rem;
+      border: 1.5px solid var(--light-gray);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      background: var(--white);
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+    .sort-select:focus { border-color: var(--gold); }
+
+    #load-more {
+      display: block;
+      margin: 3rem auto 0;
+    }
+    .product-grid-xl {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 1024px) { .product-grid-xl { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .product-grid-xl { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .product-grid-xl { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar light-nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" style="color:var(--white);">
+      Saloni Fashion Hub
+      <span>Premium Indian Fashion</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collections.html" class="nav-link active">Collections</a></li>
+      <li><a href="our-story.html" class="nav-link">Our Story</a></li>
+      <li><a href="stores.html" class="nav-link">Stores</a></li>
+      <li><a href="franchise.html" class="nav-link">Franchise</a></li>
+      <li><a href="invest.html" class="nav-link">Invest With Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-cart-btn" data-open-cart aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <a href="collections.html" class="btn btn-gold">Shop Now</a>
+      <button class="nav-hamburger" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="mobile-menu-logo">Saloni Fashion Hub</span>
+    <button class="mobile-close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <ul class="mobile-links">
+    <li><a href="index.html" class="mobile-link">Home</a></li>
+    <li><a href="collections.html" class="mobile-link active">Collections</a></li>
+    <li><a href="our-story.html" class="mobile-link">Our Story</a></li>
+    <li><a href="stores.html" class="mobile-link">Stores</a></li>
+    <li><a href="franchise.html" class="mobile-link">Franchise</a></li>
+    <li><a href="invest.html" class="mobile-link">Invest With Us</a></li>
+  </ul>
+</div>
+<div class="overlay"></div>
+
+<!-- HERO -->
+<section class="collections-hero">
+  <div class="collections-hero-inner">
+    <span class="label-caps" style="color:var(--gold); display:block; margin-bottom:0.75rem;">Our Collections</span>
+    <h1 style="font-family:var(--font-display); font-size:clamp(2.5rem,5vw,4rem); font-weight:700; color:var(--white); margin-bottom:1rem;">Shop the Collection</h1>
+    <p style="color:rgba(255,255,255,0.7); font-size:1.05rem; max-width:500px; margin:0 auto;">Ethnic, bridal, fusion, men's wear and more — direct from the brand, without the platform tax.</p>
+  </div>
+</section>
+
+<!-- COLLECTIONS MAIN -->
+<section class="section">
+  <div class="container">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="ethnic">Ethnic</button>
+      <button class="filter-tab" data-filter="bridal">Bridal</button>
+      <button class="filter-tab" data-filter="fusion">Fusion</button>
+      <button class="filter-tab" data-filter="men">Men's</button>
+      <button class="filter-tab" data-filter="women">Women's</button>
+      <button class="filter-tab" data-filter="kids">Kids</button>
+      <button class="filter-tab" data-filter="sale">Sale</button>
+    </div>
+
+    <!-- Sort Bar -->
+    <div class="sort-bar">
+      <span class="results-count"><strong>24</strong> products found</span>
+      <select class="sort-select" aria-label="Sort by">
+        <option>Sort: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest First</option>
+        <option>Bestsellers</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid product-grid-xl" id="product-grid">
+
+      <!-- ETHNIC -->
+      <div class="product-card reveal" data-category="ethnic">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%;"></div>
+          <span class="product-badge">New</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c1',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Ethnic</div>
+          <div class="product-name">Anarkali Set with Dupatta</div>
+          <div class="product-price-row"><span class="product-price">₹2,499</span><span class="product-original">₹3,200</span><span class="product-discount">22% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c1","name":"Anarkali Set with Dupatta","price":2499}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-1" data-category="ethnic">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #1a0d3a, #3a1a70);"></div>
+          <span class="product-badge bestseller">Bestseller</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c2',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Ethnic</div>
+          <div class="product-name">Banarasi Silk Saree</div>
+          <div class="product-price-row"><span class="product-price">₹4,999</span><span class="product-original">₹7,500</span><span class="product-discount">33% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c2","name":"Banarasi Silk Saree","price":4999}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- BRIDAL -->
+      <div class="product-card reveal reveal-delay-2" data-category="bridal">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #2a0a3a, #4a1060);"></div>
+          <span class="product-badge bestseller">Bestseller</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c3',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bridal</div>
+          <div class="product-name">Bridal Lehenga — Royal Velvet</div>
+          <div class="product-price-row"><span class="product-price">₹14,999</span><span class="product-original">₹22,000</span><span class="product-discount">32% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c3","name":"Bridal Lehenga — Royal Velvet","price":14999}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-3" data-category="bridal">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #3a0a1a, #601030);"></div>
+          <span class="product-badge">New</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c4',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bridal</div>
+          <div class="product-name">Bridal Gharara Set — Zari Work</div>
+          <div class="product-price-row"><span class="product-price">₹18,500</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c4","name":"Bridal Gharara Set — Zari Work","price":18500}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- FUSION -->
+      <div class="product-card reveal" data-category="fusion">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #0d3a2a, #1a5c40);"></div>
+          <span class="product-badge">New</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c5',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Fusion</div>
+          <div class="product-name">Indo-Western Kurta Set</div>
+          <div class="product-price-row"><span class="product-price">₹1,299</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c5","name":"Indo-Western Kurta Set","price":1299}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-1" data-category="fusion">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #1a2a3a, #2a4a6b);"></div>
+          <span class="product-badge bestseller">Bestseller</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c6',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Fusion</div>
+          <div class="product-name">Cotton Fusion Dress</div>
+          <div class="product-price-row"><span class="product-price">₹999</span><span class="product-original">₹1,499</span><span class="product-discount">33% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c6","name":"Cotton Fusion Dress","price":999}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- MEN'S -->
+      <div class="product-card reveal reveal-delay-2" data-category="men">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #2a1a0a, #5c3a1a);"></div>
+          <span class="product-badge bestseller">Bestseller</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c7',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Men's Wear</div>
+          <div class="product-name">Men's Sherwani — Occasion Wear</div>
+          <div class="product-price-row"><span class="product-price">₹8,999</span><span class="product-original">₹12,000</span><span class="product-discount">25% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c7","name":"Men\'s Sherwani — Occasion Wear","price":8999}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-3" data-category="men">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #0d2347, #1B3A6B);"></div>
+          <span class="product-badge">New</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c8',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Men's Wear</div>
+          <div class="product-name">Classic Pathani Suit</div>
+          <div class="product-price-row"><span class="product-price">₹2,199</span><span class="product-original">₹2,800</span><span class="product-discount">21% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c8","name":"Classic Pathani Suit","price":2199}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- WOMEN'S -->
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #3a1a0a, #704030);"></div>
+          <span class="product-badge">New</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c9',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Women's Wear</div>
+          <div class="product-name">Printed Georgette Kurti</div>
+          <div class="product-price-row"><span class="product-price">₹799</span><span class="product-original">₹1,200</span><span class="product-discount">33% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c9","name":"Printed Georgette Kurti","price":799}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-1" data-category="women">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #1a0a3a, #3a1a7a);"></div>
+          <span class="product-badge bestseller">Bestseller</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c10',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Women's Wear</div>
+          <div class="product-name">Embroidered Palazzo Set</div>
+          <div class="product-price-row"><span class="product-price">₹1,699</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c10","name":"Embroidered Palazzo Set","price":1699}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- KIDS -->
+      <div class="product-card reveal reveal-delay-2" data-category="kids">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #0a2a1a, #1a5c3a);"></div>
+          <span class="product-badge">New</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c11',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Kids Wear</div>
+          <div class="product-name">Kids Party Wear Set</div>
+          <div class="product-price-row"><span class="product-price">₹1,499</span><span class="product-original">₹2,000</span><span class="product-discount">25% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c11","name":"Kids Party Wear Set","price":1499}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- SALE -->
+      <div class="product-card reveal reveal-delay-3" data-category="sale">
+        <div class="product-img">
+          <div class="img-placeholder" style="height:100%; background:linear-gradient(135deg, #2a0a0a, #601010);"></div>
+          <span class="product-badge">Sale</span>
+          <button class="product-wishlist" onclick="toggleWishlist('c12',this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Sale</div>
+          <div class="product-name">Festive Kurti Combo (3 pcs)</div>
+          <div class="product-price-row"><span class="product-price">₹1,799</span><span class="product-original">₹3,600</span><span class="product-discount">50% off</span></div>
+          <button class="btn-add-cart" data-product='{"id":"c12","name":"Festive Kurti Combo (3 pcs)","price":1799}'><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;" class="reveal">
+      <button class="btn btn-outline-gold" id="load-more" style="padding:0.9rem 2.5rem;">
+        Load More Products
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Saloni Fashion Hub<span>Premium Indian Fashion</span></div>
+          <p class="footer-tagline">Rooted in Indian craftsmanship. Built for the modern wardrobe.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="index.html" class="footer-link">Home</a></li><li><a href="collections.html" class="footer-link">Shop</a></li><li><a href="our-story.html" class="footer-link">Our Story</a></li><li><a href="stores.html" class="footer-link">Store Locator</a></li><li><a href="invest.html" class="footer-link">Invest With Us</a></li></ul></div>
+        <div class="footer-col"><h4>Collections</h4><ul class="footer-links"><li><a href="#" class="footer-link" onclick="document.querySelector('[data-filter=ethnic]').click()">Ethnic Wear</a></li><li><a href="#" class="footer-link" onclick="document.querySelector('[data-filter=bridal]').click()">Bridal</a></li><li><a href="#" class="footer-link" onclick="document.querySelector('[data-filter=fusion]').click()">Fusion Wear</a></li><li><a href="#" class="footer-link" onclick="document.querySelector('[data-filter=men]').click()">Men's Wear</a></li><li><a href="#" class="footer-link" onclick="document.querySelector('[data-filter=sale]').click()">Sale</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul class="footer-links"><li><a href="stores.html" class="footer-link">Find a Store</a></li><li><a href="franchise.html" class="footer-link">Franchise</a></li><li><a href="#" class="footer-link">+91 99305 49466</a></li><li><a href="#" class="footer-link">WhatsApp Us</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <span class="footer-copyright">© 2025 Saloni Fashion Hub. All rights reserved.</span>
+        <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Return Policy</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart</div>
+    <button class="cart-close" data-close-cart><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-amount">₹0</span>
+    </div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center;padding:1rem;" data-checkout>Proceed to Checkout →</button>
+    <button class="btn btn-outline-gold" style="width:100%;justify-content:center;padding:0.8rem;margin-top:0.75rem;" data-close-cart>Continue Shopping</button>
+  </div>
+</div>
+<div class="overlay cart-overlay"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-backdrop" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Complete Your Order</div>
+      <button class="modal-close" data-close-modal><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="order-summary">
+        <h4>Order Summary</h4>
+        <div id="order-lines"></div>
+        <div class="order-total"><span>Total</span><span id="order-total-amount">₹0</span></div>
+      </div>
+      <form id="checkout-form">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" placeholder="Your name" required /></div>
+          <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="10-digit number" required /></div>
+        </div>
+        <div class="form-group"><label class="form-label">Delivery Address *</label><textarea class="form-textarea" placeholder="House no., Street, Area, City" style="min-height:80px;" required></textarea></div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Pincode *</label><input type="text" class="form-input" placeholder="6-digit pincode" maxlength="6" required /></div>
+          <div class="form-group"><label class="form-label">State *</label><select class="form-select" required><option value="">Select state</option><option>Gujarat</option><option>Rajasthan</option><option>Maharashtra</option><option>Madhya Pradesh</option><option>Uttar Pradesh</option><option>Other</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:1.1rem;font-size:1rem;">Place Order →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('load-more').addEventListener('click', function() {
+    this.textContent = 'No more products to load';
+    this.disabled = true;
+    this.style.opacity = '0.5';
+  });
+</script>
+</body>
+</html>
